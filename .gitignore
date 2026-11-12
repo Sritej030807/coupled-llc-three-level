@@ -3,7 +3,6 @@
 *.slxc
 slprj/
 *.autosave
-comparison_results.mat
 presentation_plots/
 # Python
 __pycache__/

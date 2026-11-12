@@ -9,7 +9,7 @@
 
 clc;
 models = struct( ...
-    'name',   {'coupled_llc',   'coupled_llc_3L'}, ...     % <-- your .slx names
+    'name',   {'LLC_CONVERT',   'LLC_DESIGNED'}, ...     % <-- your .slx names
     'params', {'llc_params',    'llc3l_params'}, ...        % <-- your params file names
     'label',  {'Two-level',     'Three-level'});
 

@@ -11,7 +11,7 @@
 %     vo   - output voltage           io  - load current (sensor in series with Ro)
 
 clc;
-mdl = 'coupled_llc';            % <-- change to your model's file name (without .slx)
+mdl = 'LLC_CONVERT';            % <-- change to your model's file name (without .slx)
 if exist('llc_params', 'file'), llc_params; end   % component values (Ls, Cr1, Cr2, Lm1, Lm2, ...)
 load_system(mdl);
 

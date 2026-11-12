@@ -34,7 +34,8 @@ Efficiencies are optimistic in absolute terms (no core, switching or gate-drive 
 
 ```
 matlab/    parameter files, gate function, comparison and plotting scripts
-models/    Simulink/Simscape models (.slx)
+models/    Simulink/Simscape models: LLC_CONVERT.slx (two-level), LLC_DESIGNED.slx (three-level)
+results/   saved sweep results (.mat) behind the plots
 python/    analytical checks (FHA, ODE model) and the scripts that drew the figures
 figures/   slide-ready figures (white background)
 docs/      results, related work
@@ -42,10 +43,10 @@ docs/      results, related work
 
 ## How to run (MATLAB R2023a or newer, Simscape Electrical)
 
-1. Put the `.slx` models and the files in `matlab/` in one folder.
-2. In each model, set **Model Properties → Callbacks → PreLoadFcn** to its parameter file: `llc_params` (two-level) or `llc3l_params` (three-level). Block parameters use these variable names.
-3. Each model needs *To Workspace* blocks (Timeseries) named `vin`, `iin`, `vo`, `io`, `io1`, `io2`, as listed at the top of `compare_models.m`.
-4. Set the model names at the top of `compare_models.m` (default `coupled_llc` and `coupled_llc_3L`) and run it. It sweeps load and frequency for both models, saves `comparison_results.mat` and plots efficiency and sharing error.
+1. In MATLAB, add both folders to the path: `addpath('matlab', 'models')` from the repo root.
+2. To open a model by hand, first run its parameter file so the block variables exist: `llc_params` for `LLC_CONVERT.slx`, `llc3l_params` for `LLC_DESIGNED.slx`.
+3. Run `compare_models.m`. It loads each model's parameter file itself, sweeps load and frequency for both models, saves `comparison_results.mat` and plots efficiency and sharing error. The models already contain the *To Workspace* blocks it reads (`vin`, `iin`, `vo`, `io`, `io1`, `io2`).
+4. The results used in the figures are saved in `results/`.
 5. Presentation figures: `presentation_plots_analytical.m` (formula-based, no simulation), `presentation_plots_sweeps.m`, `presentation_plots_waveforms.m`, and `gain_vs_frequency.m`.
 
 Solver notes: variable-step with MaxStep 2e-8 for efficiency runs; for long fixed-step runs use 5e-8 with sample-based Pulse Generators (`Ts_sim` in `llc3l_params.m`). Turn off Simscape logging to keep memory use down.

@@ -18,7 +18,7 @@ clc;
 
 % ----------------------------- set up -----------------------------
 models = struct( ...
-    'name',   {'coupled_llc',               'coupled_llc_3L'}, ...      % <-- your .slx names (no extension)
+    'name',   {'LLC_CONVERT',               'LLC_DESIGNED'}, ...      % <-- your .slx names (no extension)
     'params', {'llc_params',                'llc3l_params'}, ...
     'label',  {'2-level (paper, 340 V)',    '3-level stacked (680 V)'});
 
