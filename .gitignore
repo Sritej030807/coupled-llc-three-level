@@ -1,0 +1,10 @@
+# MATLAB / Simulink
+*.asv
+*.slxc
+slprj/
+*.autosave
+comparison_results.mat
+presentation_plots/
+# Python
+__pycache__/
+*.pyc
